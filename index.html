@@ -49,9 +49,11 @@ input[readonly],select:disabled{background:#f1f3f5;color:#333}
 .petunjuk{font-size:14px;color:#555;margin:0 0 12px}
 .option{display:block;padding:9px 10px;margin:5px 0;border-radius:7px;cursor:pointer;line-height:1.5}
 .option:hover{background:#edf2f7}.option input{width:auto;margin-right:8px}
+.label-kecil{font-size:13px;color:#555;margin:10px 0 4px}
 .result-box{text-align:center}.score{font-size:55px;font-weight:bold;color:#102a43;margin:10px 0}
 .result-detail{background:#f4f7fa;border-radius:12px;padding:18px;margin-top:20px}.result-detail p{margin:8px 0}
 .review-item{border:1px solid #dce3ea;border-radius:10px;padding:15px;margin-bottom:12px}
+.correct{color:#18794e;font-weight:bold}.wrong{color:#c0392b;font-weight:bold}
 .gagal{background:#fdedec;border:1px solid #e6b0aa;color:#922b21;border-radius:10px;padding:14px;margin-top:18px;line-height:1.5;display:none}
 .page{display:none}.page.active{display:block}
 @media(max-width:650px){
@@ -95,7 +97,7 @@ input[readonly],select:disabled{background:#f1f3f5;color:#333}
 <div class="info-grid">
 <div class="info-box"><strong>20</strong><span>Pilihan Ganda</span></div>
 <div class="info-box"><strong>5</strong><span>PG Kompleks</span></div>
-<div class="info-box"><strong>5</strong><span>Isian Singkat</span></div>
+<div class="info-box"><strong>5</strong><span>Uraian</span></div>
 </div>
 
 <div class="status-jadwal">Waktu pengerjaan: <b>90 menit</b>. Timer mulai berjalan saat kamu menekan MULAI UJIAN.</div>
@@ -148,7 +150,7 @@ input[readonly],select:disabled{background:#f1f3f5;color:#333}
 <form id="examForm" onsubmit="return false">
 
 <h2>A. Pilihan Ganda</h2>
-<p class="petunjuk">Pilihlah satu jawaban yang paling benar!</p>
+<p class="petunjuk">Pilihlah satu jawaban yang paling benar dengan memberi tanda silang (X) pada huruf A, B, C, atau D!</p>
 
 <div class="question"><div class="question-title">
 1. Perubahan energi yang terjadi pada setrika listrik saat digunakan adalah ...
@@ -350,51 +352,57 @@ Musim kemarau di Kota Hijau berlangsung pada bulan ...
 </div>
 
 <h2>B. Pilihan Ganda Kompleks</h2>
-<p class="petunjuk">Untuk nomor 21, 22, dan 25, pilihlah tepat tiga jawaban yang benar dengan memberi tanda centang (✓). Untuk nomor 23 dan 24, jawab dengan kalimat pada kotak yang tersedia.</p>
+<p class="petunjuk">Untuk nomor 21, 22, dan 25, pilihlah jawaban yang benar dengan memberi tanda centang (✓), lalu tuliskan alasanmu. Untuk nomor 23 dan 24, jawab dengan kalimat pada kotak yang tersedia.</p>
 
 <div class="question"><div class="question-title">
-21. Sebuah peralatan rumah tangga bekerja dengan mengubah satu bentuk energi menjadi bentuk energi lain. Pilihlah pasangan alat dan perubahan energi yang benar!
+21. Sebuah peralatan rumah tangga bekerja dengan mengubah satu bentuk energi menjadi bentuk energi lain. Pilihlah pasangan alat dan perubahan energi yang benar, lalu jelaskan alasanmu untuk setiap pilihan!
 </div>
 <label class="option"><input type="checkbox" name="q21" value="A">A. Kompor gas: energi kimia menjadi energi panas</label>
 <label class="option"><input type="checkbox" name="q21" value="B">B. Televisi: energi listrik menjadi energi cahaya dan bunyi</label>
 <label class="option"><input type="checkbox" name="q21" value="C">C. Panel surya: energi panas menjadi energi gerak</label>
 <label class="option"><input type="checkbox" name="q21" value="D">D. Kipas angin: energi listrik menjadi energi gerak</label>
 <label class="option"><input type="checkbox" name="q21" value="E">E. Setrika listrik: energi listrik menjadi energi bunyi</label>
+<p class="label-kecil">Alasanmu:</p>
+<textarea name="alasan21" rows="3"></textarea>
 </div>
 
 <div class="question"><div class="question-title">
-22. Perhatikan peristiwa berikut! Pilihlah peristiwa yang menunjukkan bahwa gaya dapat mengubah bentuk benda!
+22. Perhatikan peristiwa berikut! Pilihlah peristiwa yang menunjukkan bahwa gaya dapat mengubah bentuk benda, lalu jelaskan alasanmu!
 </div>
 <label class="option"><input type="checkbox" name="q22" value="A">A. Menendang bola yang diam hingga menggelinding</label>
 <label class="option"><input type="checkbox" name="q22" value="B">B. Menekan plastisin hingga menjadi pipih</label>
 <label class="option"><input type="checkbox" name="q22" value="C">C. Menarik karet gelang hingga memanjang</label>
 <label class="option"><input type="checkbox" name="q22" value="D">D. Mendorong kursi hingga berpindah tempat</label>
 <label class="option"><input type="checkbox" name="q22" value="E">E. Meremas kertas hingga menjadi kusut</label>
+<p class="label-kecil">Alasanmu:</p>
+<textarea name="alasan22" rows="3"></textarea>
 </div>
 
 <div class="question"><div class="question-title">
 23. Indonesia memiliki berbagai bentang alam, seperti dataran tinggi, dataran rendah, pegunungan, pantai, dan rawa. Setiap bentang alam memiliki karakteristik dan potensi sumber daya alam yang berbeda. Sebutkan dua bentang alam dari pilihan tersebut, lalu jelaskan karakteristik dan potensi sumber daya alamnya!
 </div>
-<textarea name="q23" rows="5"></textarea>
+<textarea name="q23" rows="4"></textarea>
 </div>
 
 <div class="question"><div class="question-title">
 24. Indonesia memiliki dua musim, yaitu musim hujan dan musim kemarau. Namun, perubahan iklim dapat menyebabkan perubahan pola musim. Sebutkan dua dampak perubahan iklim terhadap kehidupan manusia atau lingkungan, lalu jelaskan masing-masing dampak tersebut!
 </div>
-<textarea name="q24" rows="5"></textarea>
+<textarea name="q24" rows="4"></textarea>
 </div>
 
 <div class="question"><div class="question-title">
-25. Perhatikan pasangan sebab dan akibat berikut! Pilihlah tepat tiga pasangan sebab dan akibat yang benar!
+25. Perhatikan pasangan sebab dan akibat berikut! Tuliskan pasangan sebab dan akibat yang benar dengan memberi tanda centang (✓), lalu jelaskan hubungan sebab akibatnya!
 </div>
 <label class="option"><input type="checkbox" name="q25" value="A">A. Menanam banyak pohon di lahan gundul, sehingga suhu bumi meningkat</label>
 <label class="option"><input type="checkbox" name="q25" value="B">B. Penebangan hutan secara liar, sehingga terjadi banjir dan tanah longsor</label>
 <label class="option"><input type="checkbox" name="q25" value="C">C. Penggunaan sepeda untuk jarak dekat, sehingga gas rumah kaca bertambah</label>
 <label class="option"><input type="checkbox" name="q25" value="D">D. Gas rumah kaca di atmosfer bertambah, sehingga suhu rata-rata bumi meningkat</label>
 <label class="option"><input type="checkbox" name="q25" value="E">E. Suhu bumi meningkat, sehingga es di kutub mencair</label>
+<p class="label-kecil">Penjelasan hubungan sebab akibat:</p>
+<textarea name="alasan25" rows="3"></textarea>
 </div>
 
-<h2>C. Isian Singkat</h2>
+<h2>C. Uraian</h2>
 <p class="petunjuk">Tuliskan jawaban yang tepat pada kotak yang tersedia!</p>
 
 <div class="question"><div class="question-title">
@@ -433,8 +441,8 @@ Musim kemarau di Kota Hijau berlangsung pada bulan ...
 <p>Nilai Akhir (maks. 100)</p>
 <div class="result-detail">
 <p><strong>Pilihan Ganda:</strong> <span id="pgBenar"></span> / 20 benar &nbsp;→&nbsp; <span id="nilaiPG"></span> / 40</p>
-<p><strong>PG Kompleks (soal 21–25):</strong> <span id="pgkNilai"></span> / 25</p>
-<p><strong>Isian Singkat (soal 26–30):</strong> <span id="uraianNilai"></span> / 25</p>
+<p><strong>PG Kompleks (21–25):</strong> <span id="pgkNilai"></span> / 25</p>
+<p><strong>Uraian (26–30):</strong> <span id="uraianNilai"></span> / 25</p>
 </div>
 <div class="gagal" id="pesanGagal">
 Jawaban belum berhasil terkirim ke guru. Jangan tutup halaman ini. Periksa koneksi internet, lalu tekan tombol di bawah untuk mengirim ulang.
@@ -456,15 +464,17 @@ const MAPEL="IPAS";
 
 // Waktu pengerjaan: 90 menit
 const DURASI_MS=90*60*1000;
+const TOTAL_SOAL=30;
 
-// Total skor maksimal dari pedoman per soal: PG 20×2 + PGK 5×5 + isian 5×5 = 90.
-// Nilai akhir dihitung ulang ke skala 100.
+// Total skor per pedoman: PG 20×2 + PGK 5×5 + Uraian 5×5 = 90.
+// Nilai akhir dikonversi ke skala 100.
 const SKOR_MAKS=90;
 
 const IDS_PG=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
-const IDS_PGK=[21,22,23,24,25];
-const IDS_ISIAN=[26,27,28,29,30];
-const TOTAL_SOAL=30;
+const IDS_PILIH=[21,22,25];   // PG kompleks berbentuk centang
+const IDS_TEKS_PGK=[23,24];   // PG kompleks berbentuk kalimat
+const IDS_URAIAN=[26,27,28,29,30];
+const IDS_ALASAN=[21,22,25];  // kotak alasan (tidak dinilai otomatis)
 
 const siswa={
 "1":"Achmad Naufal Putra Yulianto",
@@ -484,12 +494,20 @@ q1:"B",q2:"C",q3:"D",q4:"A",q5:"C",q6:"C",q7:"A",q8:"B",q9:"C",q10:"A",
 q11:"A",q12:"B",q13:"D",q14:"A",q15:"D",q16:"B",q17:"D",q18:"D",q19:"A",q20:"D"
 };
 
-// Pilihan ganda kompleks: tepat 3 jawaban benar
+// Kunci dari pembahasan dokumen IPAS
 const kunciPGK={
 q21:["A","B","D"],
 q22:["B","C","E"],
 q25:["B","D","E"]
 };
+
+let absenAktif="";
+let ujianAktif=false;
+let ujianTerkunci=false;
+let sedangMengumpulkan=false;
+let deadline=0;
+let timerId=null;
+let dataKirim=null;
 
 /* ---------- penyimpanan lokal (aman bila diblokir) ---------- */
 function kunciLS(jenis,absen){return `sas_${jenis}_${absen}`}
@@ -513,10 +531,15 @@ function getJawaban(i){
     const c=form.querySelector(`input[name="q${i}"]:checked`);
     return c?c.value:"";
   }
-  if(IDS_PGK.includes(i)){
+  if(IDS_PILIH.includes(i)){
     return Array.from(form.querySelectorAll(`input[name="q${i}"]:checked`)).map(e=>e.value);
   }
   return form.querySelector(`textarea[name="q${i}"]`).value;
+}
+
+function getAlasan(i){
+  const ta=document.getElementById("examForm").querySelector(`textarea[name="alasan${i}"]`);
+  return ta?ta.value:"";
 }
 
 function sudahDijawab(i){
@@ -536,6 +559,7 @@ function simpanJawaban(){
   if(!absenAktif)return;
   const data={};
   for(let i=1;i<=TOTAL_SOAL;i++)data[`q${i}`]=getJawaban(i);
+  for(const i of IDS_ALASAN)data[`alasan${i}`]=getAlasan(i);
   simpan(kunciLS("jawab",absenAktif),JSON.stringify(data));
 }
 
@@ -551,7 +575,7 @@ function pulihkanJawaban(absen){
       if(el)el.checked=true;
     }
   }
-  for(const i of IDS_PGK){
+  for(const i of IDS_PILIH){
     if(Array.isArray(data[`q${i}`])){
       data[`q${i}`].forEach(v=>{
         const el=form.querySelector(`input[name="q${i}"][value="${v}"]`);
@@ -559,9 +583,13 @@ function pulihkanJawaban(absen){
       });
     }
   }
-  for(const i of [23,24,...IDS_ISIAN]){
+  for(const i of [...IDS_TEKS_PGK,...IDS_URAIAN]){
     const ta=form.querySelector(`textarea[name="q${i}"]`);
     if(ta&&typeof data[`q${i}`]==="string")ta.value=data[`q${i}`];
+  }
+  for(const i of IDS_ALASAN){
+    const ta=form.querySelector(`textarea[name="alasan${i}"]`);
+    if(ta&&typeof data[`alasan${i}`]==="string")ta.value=data[`alasan${i}`];
   }
 }
 
@@ -579,14 +607,6 @@ function onJawabanBerubah(){
 }
 
 /* ---------- mulai ujian ---------- */
-let absenAktif="";
-let ujianAktif=false;
-let ujianTerkunci=false;
-let sedangMengumpulkan=false;
-let deadline=0;
-let timerId=null;
-let dataKirim=null;
-
 function mulaiUjian(){
   const absen=document.getElementById("absen").value;
   const nama=document.getElementById("nama").value;
@@ -657,19 +677,18 @@ function mulaiTimer(){
 /* ---------- penilaian ---------- */
 function norm(t){return (t||"").toLowerCase().replace(/\s+/g," ").trim()}
 
-// Pilihan ganda kompleks (pedoman): 3 benar & tanpa salah = 5;
-// 2 benar & tanpa salah = 3; lainnya = 0.
-function skorPGK3(jawab,kunci){
+// PG kompleks dengan 3 kunci (pedoman): 3 benar tanpa salah = 5; 2 benar tanpa salah = 3; lainnya = 0.
+function skorPilih(jawab,kunci){
   if(!Array.isArray(jawab)||jawab.length===0)return 0;
   const salah=jawab.filter(x=>!kunci.includes(x)).length;
-  const benar=jawab.filter(x=>kunci.includes(x)).length;
   if(salah>0)return 0;
+  const benar=jawab.length;
   if(benar===3)return 5;
   if(benar===2)return 3;
   return 0;
 }
 
-// Soal 23: dua bentang alam + potensi sumber daya alamnya.
+// Soal 23 (tidak ada aturan di pedoman; aturan kata kunci buatan): dua bentang alam + potensinya.
 function skorSoal23(teks){
   const t=norm(teks);
   if(!t)return 0;
@@ -681,7 +700,7 @@ function skorSoal23(teks){
   return 0;
 }
 
-// Soal 24: dua dampak perubahan iklim.
+// Soal 24 (tidak ada aturan di pedoman; aturan kata kunci buatan): dua dampak perubahan iklim.
 function skorSoal24(teks){
   const t=norm(teks);
   if(!t)return 0;
@@ -696,7 +715,8 @@ function skorSoal24(teks){
   return 0;
 }
 
-function skorIsian(no,teks){
+// Uraian (pedoman): benar = 5; sebagian benar = 3; lainnya = 0.
+function skorUraian(no,teks){
   const t=norm(teks);
   if(!t)return 0;
   if(no===26){
@@ -729,10 +749,10 @@ function skorIsian(no,teks){
 
 function skorSoal(i,j){
   if(IDS_PG.includes(i))return j===kunciPG[`q${i}`]?2:0;
+  if(IDS_PILIH.includes(i))return skorPilih(j,kunciPGK[`q${i}`]);
   if(i===23)return skorSoal23(j);
   if(i===24)return skorSoal24(j);
-  if(IDS_PGK.includes(i))return skorPGK3(j,kunciPGK[`q${i}`]);
-  return skorIsian(i,j);
+  return skorUraian(i,j);
 }
 
 function hitungNilai(){
@@ -741,12 +761,11 @@ function hitungNilai(){
     if(getJawaban(i)===kunciPG[`q${i}`])pgBenar++;
   }
   const nilaiPG=IDS_PG.reduce((s,i)=>s+skorSoal(i,getJawaban(i)),0);
-  const nilaiPGK=IDS_PGK.reduce((s,i)=>s+skorSoal(i,getJawaban(i)),0);
-  const nilaiIsian=IDS_ISIAN.reduce((s,i)=>s+skorSoal(i,getJawaban(i)),0);
-  const pgkPenuh=IDS_PGK.filter(i=>skorSoal(i,getJawaban(i))===5).length;
-  const total=nilaiPG+nilaiPGK+nilaiIsian;
+  const nilaiPGK=[...IDS_PILIH,...IDS_TEKS_PGK].reduce((s,i)=>s+skorSoal(i,getJawaban(i)),0);
+  const nilaiUraian=IDS_URAIAN.reduce((s,i)=>s+skorSoal(i,getJawaban(i)),0);
+  const total=nilaiPG+nilaiPGK+nilaiUraian;
   return {
-    pgBenar,nilaiPG,nilaiPGK,nilaiIsian,pgkPenuh,
+    pgBenar,nilaiPG,nilaiPGK,nilaiUraian,
     nilaiAkhir:Math.round(total/SKOR_MAKS*100)
   };
 }
@@ -770,6 +789,7 @@ async function kumpulkanUjian(otomatis=false){
     const j=getJawaban(i);
     jawabanObj[`soal_${i}`]=Array.isArray(j)?j.join(","):j;
   }
+  for(const i of IDS_ALASAN)jawabanObj[`alasan_${i}`]=getAlasan(i);
 
   dataKirim={
     nama_siswa:nama,
@@ -781,10 +801,10 @@ async function kumpulkanUjian(otomatis=false){
     status:otomatis?"Dikumpulkan otomatis (waktu habis)":"Dikumpulkan manual",
     nilai_pg:hasil.nilaiPG,
     nilai_pgk:hasil.nilaiPGK,
-    nilai_uraian:hasil.nilaiIsian,
+    nilai_uraian:hasil.nilaiUraian,
     nilai_akhir:hasil.nilaiAkhir,
     pilihan_ganda_benar:`${hasil.pgBenar}/20`,
-    pgk_benar_penuh:`${hasil.pgkPenuh}/5`,
+    pgk_benar_penuh:"",
     jawaban:JSON.stringify(jawabanObj)
   };
 
@@ -795,7 +815,7 @@ async function kumpulkanUjian(otomatis=false){
   document.getElementById("pgBenar").textContent=hasil.pgBenar;
   document.getElementById("nilaiPG").textContent=hasil.nilaiPG;
   document.getElementById("pgkNilai").textContent=hasil.nilaiPGK;
-  document.getElementById("uraianNilai").textContent=hasil.nilaiIsian;
+  document.getElementById("uraianNilai").textContent=hasil.nilaiUraian;
   buatReview();
   window.scrollTo({top:0,behavior:"smooth"});
 
@@ -844,11 +864,9 @@ function buatReview(){
 <p>Jawaban kamu: <strong>${jawabanTeks}</strong></p>
 <p class="${benar?"correct":"wrong"}">${benar?"✓ Benar":"✗ Salah"} (nilai ${benar?2:0} / 2)</p>`;
     }else{
-      const skor=skorSoal(i,j);
-      const maks=IDS_PGK.includes(i)||i===23||i===24||IDS_ISIAN.includes(i)?5:0;
       div.innerHTML=`<strong>Soal ${i}</strong>
 <p>Jawaban kamu: <strong>${jawabanTeks}</strong></p>
-<p>Nilai: ${skor} / ${maks}</p>`;
+<p>Nilai: ${skorSoal(i,j)} / 5</p>`;
     }
     review.appendChild(div);
   }
